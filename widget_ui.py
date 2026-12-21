@@ -1,4 +1,6 @@
 import random
+import os
+from PySide6.QtGui import QIcon
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
@@ -346,7 +348,12 @@ class FloatingVocabWidget(QWidget):
     def _setup_tray(self):
         """Set up the system tray icon so the widget can be restored after being hidden."""
         self.tray_icon = QSystemTrayIcon(self)
-        self.tray_icon.setIcon(self.style().standardIcon(QStyle.SP_FileDialogContentsView))
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        icon_path = os.path.join(base_dir, "assets", "icon.png")
+        if os.path.exists(icon_path):
+            self.tray_icon.setIcon(QIcon(icon_path))
+        else:
+            self.tray_icon.setIcon(self.style().standardIcon(QStyle.SP_FileDialogContentsView))
         self.tray_icon.setToolTip("Glance Vocab")
 
         tray_menu = QMenu()
